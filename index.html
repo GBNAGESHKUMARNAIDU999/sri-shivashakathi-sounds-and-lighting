@@ -46,7 +46,7 @@ if (location.protocol === 'http:' && location.hostname !== 'localhost' && locati
   "name": "Sri Shivashakti Sounds & Lightings",
   "image": "https://srishivashakti.com/images/social_preview.jpg",
   "telephone": "+91-8123950935",
-  "email": "contact@srishivashakti.com",
+  "email": "shivashakathi999@gmail.com",
   "url": "https://srishivashakti.com/",
   "priceRange": "₹₹",
   "address": {
@@ -97,6 +97,7 @@ document.addEventListener('click', function(e) {
   var href = a.getAttribute('href') || '';
   if (href.indexOf('tel:') === 0) window.trackEvent('Contact', 'Phone_Call', href);
   else if (href.indexOf('wa.me') !== -1) window.trackEvent('Contact', 'WhatsApp_Click', href);
+  else if (href.indexOf('mailto:') === 0) window.trackEvent('Contact', 'Email_Click', href);
   else if (a.classList.contains('nav-cta') || a.classList.contains('btn-p')) window.trackEvent('CTA', 'Click', a.textContent.trim());
 });
 </script>
@@ -534,8 +535,14 @@ nav {
   right: 8%;
   animation: spotSweepRight 8s ease-in-out infinite alternate;
 }
-@keyframes spotSweepLeft { 0% { transform: rotate(-22deg); opacity: 0.35; }} 100% { transform: rotate(14deg); opacity: 0.7; }} }
-@keyframes spotSweepRight { 0% { transform: rotate(22deg); opacity: 0.35; }} 100% { transform: rotate(-14deg); opacity: 0.7; }} }
+@keyframes spotSweepLeft {
+  0% { transform: rotate(-24deg); opacity: 0.35; }
+  100% { transform: rotate(18deg); opacity: 0.72; }
+}
+@keyframes spotSweepRight {
+  0% { transform: rotate(24deg); opacity: 0.35; }
+  100% { transform: rotate(-18deg); opacity: 0.72; }
+}
 
 /* Laser Beams */
 .beam {
@@ -546,10 +553,10 @@ nav {
   animation: sweep 7s ease-in-out infinite alternate;
   z-index: 2;
 }
-.beam:nth-child(1) { height:85%; left:16%; animation-delay:0s; transform:rotate(-16deg) }
-.beam:nth-child(2) { height:75%; left:36%; animation-delay:1.2s; transform:rotate(8deg) }
-.beam:nth-child(3) { height:90%; left:64%; animation-delay:2.1s; transform:rotate(-6deg) }
-.beam:nth-child(4) { height:80%; left:84%; animation-delay:.6s; transform:rotate(18deg) }
+.beam:nth-child(3) { height:85%; left:16%; animation-delay:0s; transform:rotate(-16deg) }
+.beam:nth-child(4) { height:75%; left:36%; animation-delay:1.2s; transform:rotate(8deg) }
+.beam:nth-child(5) { height:90%; left:64%; animation-delay:2.1s; transform:rotate(-6deg) }
+.beam:nth-child(6) { height:80%; left:84%; animation-delay:.6s; transform:rotate(18deg) }
 @keyframes sweep { 0% { opacity:.2; transform:rotate(-24deg) } 100% { opacity:.75; transform:rotate(24deg) } }
 
 .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
@@ -3096,107 +3103,103 @@ footer {
   <div class="gallery-marquee-container">
     <div class="gallery-track left">
       <!-- Original set -->
-      <div class="gallery-item" onclick="openLightbox(0)">
-        <img decoding="async" src="images/led_light_blue_bundle.jpg" alt="Royal Blue LED Serial Lights" loading="lazy">
-        <div class="gallery-overlay"><span>Royal Blue LED Serial Lights</span></div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(1)">
-        <img decoding="async" src="images/led_light_red_bundle.jpg" alt="Crimson Red LED Serial Lights" loading="lazy">
-        <div class="gallery-overlay"><span>Crimson Red LED Serial Lights</span></div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(2)">
-        <img decoding="async" src="images/led_light_amber_bundle.jpg" alt="Amber Gold LED Serial Lights" loading="lazy">
-        <div class="gallery-overlay"><span>Amber Gold LED Serial Lights</span></div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(1)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/naganahalli_dinne_building_lighting.jpg" alt="Naganahalli Dinne Grand 5-Floor Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Naganahalli Dinne Grand 5-Floor Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(1)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/rainbow_multicolor_building_decor.jpg" alt="Rainbow Multicolor Multi-Floor Decor" loading="lazy">
         <div class="gallery-overlay"><span>Rainbow Multicolor Multi-Floor Decor</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(2)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/royal_blue_gold_house_lighting.jpg" alt="Royal Blue & Golden String Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Royal Blue & Golden String Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(3)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/mcechs_layout_modern_villa_lighting.jpg" alt="MCECHS Layout Luxury Villa Lighting" loading="lazy">
         <div class="gallery-overlay"><span>MCECHS Layout Luxury Villa Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(4)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/golden_curtain_ball_lights_house.jpg" alt="Golden Curtain Ball Lights & Terrace Decor" loading="lazy">
         <div class="gallery-overlay"><span>Golden Curtain Ball Lights & Terrace Decor</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(5)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/multicolor_led_running_building.jpg" alt="Multicolor LED Running Lights" loading="lazy">
         <div class="gallery-overlay"><span>Multicolor LED Running Lights</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(6)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/green_building_illumination.jpg" alt="Green Building LED Illumination" loading="lazy">
         <div class="gallery-overlay"><span>Green Building LED Illumination</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(7)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/green_building_full_view.jpg" alt="Vibrant Green House Light Decor" loading="lazy">
         <div class="gallery-overlay"><span>Vibrant Green House Light Decor</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(8)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/grand_villa_serial_lighting.jpg" alt="Grand Villa Staircase & Balcony Lights" loading="lazy">
         <div class="gallery-overlay"><span>Grand Villa Staircase & Balcony Lights</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(9)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/house_golden_serial_lights.jpg" alt="Golden Serial Light House Decoration" loading="lazy">
         <div class="gallery-overlay"><span>Golden Serial Light House Decoration</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(10)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/building_lighting_cascade.jpg" alt="Grand Building Serial Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Grand Building Serial Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(11)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/white_curtain_lighting.jpg" alt="White Curtain Lighting" loading="lazy">
         <div class="gallery-overlay"><span>White Curtain Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(12)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/police_station_lighting.jpg" alt="Police Station Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Police Station Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(13)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/police_station_decoration.jpg" alt="Police Station Decoration" loading="lazy">
         <div class="gallery-overlay"><span>Police Station Decoration</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(14)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/colourful_shop_lighting.jpg" alt="Colourful Shop Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Colourful Shop Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(15)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/naganahalli_building_lighting.jpg" alt="Naganahalli Building Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Naganahalli Building Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(16)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/golden_curtain_lighting.jpg" alt="Golden Curtain Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Golden Curtain Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(17)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/multicolour_building_lighting.jpg" alt="Multicolour Building Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Multicolour Building Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(18)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/sarai_palya_event_lighting.jpg" alt="Sarai Palya Event Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Sarai Palya Event Lighting</span></div>
       </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/wedding_house_curtain_lighting.jpg" alt="Warm White Wedding House & Pandal Curtain Lights" loading="lazy">
+        <div class="gallery-overlay"><span>Wedding House &amp; Pandal Lighting</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amphitheatre_event_spotlight_lighting.jpg" alt="Outdoor Amphitheatre Event Serial Curtain & Spotlight Lighting" loading="lazy">
+        <div class="gallery-overlay"><span>Amphitheatre Event &amp; Spotlight Lighting</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amphitheatre_hedge_spotlight_lighting.jpg" alt="Amphitheatre Garden Hedge Serial Lights, Rangoli & Dual Sky Spotlights" loading="lazy">
+        <div class="gallery-overlay"><span>Amphitheatre Garden & Beam Lights</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/dusk_wedding_entrance_lighting.jpg" alt="Traditional Dusk Wedding House Entrance with Banana Leaves & Golden Serial Lights" loading="lazy">
+        <div class="gallery-overlay"><span>Traditional Wedding Entrance Lights</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/tricolor_festive_house_lighting.jpg" alt="Festive Red, Green and White LED Serial Curtain & Swag Building Lights" loading="lazy">
+        <div class="gallery-overlay"><span>Tricolor Festive Building Lights</span></div>
+      </div>
       <!-- Duplicate set for seamless loop -->
-      <div class="gallery-item" aria-hidden="true">
-        <img decoding="async" src="images/led_light_blue_bundle.jpg" alt="Royal Blue LED Serial Lights" loading="lazy">
-        <div class="gallery-overlay"><span>Royal Blue LED Serial Lights</span></div>
-      </div>
-      <div class="gallery-item" aria-hidden="true">
-        <img decoding="async" src="images/led_light_red_bundle.jpg" alt="Crimson Red LED Serial Lights" loading="lazy">
-        <div class="gallery-overlay"><span>Crimson Red LED Serial Lights</span></div>
-      </div>
-      <div class="gallery-item" aria-hidden="true">
-        <img decoding="async" src="images/led_light_amber_bundle.jpg" alt="Amber Gold LED Serial Lights" loading="lazy">
-        <div class="gallery-overlay"><span>Amber Gold LED Serial Lights</span></div>
-      </div>
       <div class="gallery-item" aria-hidden="true">
         <img decoding="async" src="images/naganahalli_dinne_building_lighting.jpg" alt="Naganahalli Dinne Grand 5-Floor Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Naganahalli Dinne Grand 5-Floor Lighting</span></div>
@@ -3273,72 +3276,108 @@ footer {
         <img decoding="async" src="images/sarai_palya_event_lighting.jpg" alt="Sarai Palya Grand Celebration Event Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Sarai Palya Event Lighting</span></div>
       </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/wedding_house_curtain_lighting.jpg" alt="Warm White Wedding House & Pandal Curtain Lights" loading="lazy">
+        <div class="gallery-overlay"><span>Wedding House &amp; Pandal Lighting</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amphitheatre_event_spotlight_lighting.jpg" alt="Outdoor Amphitheatre Event Serial Curtain & Spotlight Lighting" loading="lazy">
+        <div class="gallery-overlay"><span>Amphitheatre Event &amp; Spotlight Lighting</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amphitheatre_hedge_spotlight_lighting.jpg" alt="Amphitheatre Garden Hedge Serial Lights, Rangoli & Dual Sky Spotlights" loading="lazy">
+        <div class="gallery-overlay"><span>Amphitheatre Garden & Beam Lights</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/dusk_wedding_entrance_lighting.jpg" alt="Traditional Dusk Wedding House Entrance with Banana Leaves & Golden Serial Lights" loading="lazy">
+        <div class="gallery-overlay"><span>Traditional Wedding Entrance Lights</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/tricolor_festive_house_lighting.jpg" alt="Festive Red, Green and White LED Serial Curtain & Swag Building Lights" loading="lazy">
+        <div class="gallery-overlay"><span>Tricolor Festive Building Lights</span></div>
+      </div>
       </div>
       <div class="gallery-track right">
       <!-- Original set -->
-      <div class="gallery-item" onclick="openLightbox(19)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/sarai_palya_building_decoration.jpg" alt="Sarai Palya Building Decoration" loading="lazy">
         <div class="gallery-overlay"><span>Sarai Palya Building Decoration</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(20)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/residence_curtain_lighting.jpg" alt="Residence Curtain Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Residence Curtain Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(21)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/golden_glow_building.jpg" alt="Golden Glow Building" loading="lazy">
         <div class="gallery-overlay"><span>Golden Glow Building</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(22)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/premium_home_lighting.jpg" alt="Premium Home Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Premium Home Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(23)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/birthday_party_decoration.jpg" alt="Birthday Party Decoration" loading="lazy">
         <div class="gallery-overlay"><span>Birthday Party Decoration</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(24)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/rainbow_led_building.jpg" alt="Rainbow LED Building" loading="lazy">
         <div class="gallery-overlay"><span>Rainbow LED Building</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(25)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/blue_gold_building_lights.jpg" alt="Blue Gold Building Lights" loading="lazy">
         <div class="gallery-overlay"><span>Blue Gold Building Lights</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(26)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/warm_white_balcony_lighting.jpg" alt="Warm White Balcony Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Warm White Balcony Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(27)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/blue_gold_apartment_lighting.jpg" alt="Blue Gold Apartment Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Blue Gold Apartment Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(28)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/golden_glass_facade_lighting.jpg" alt="Golden Glass Facade Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Golden Glass Facade Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(29)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/warm_gold_modern_home.jpg" alt="Warm Gold Modern Home" loading="lazy">
         <div class="gallery-overlay"><span>Warm Gold Modern Home</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(30)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/warm_white_apartment_lighting.jpg" alt="Warm White Apartment Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Warm White Apartment Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(31)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/sri_mahalakshmi_jewel_shop_lighting.jpg" alt="Sri Mahalakshmi Jewel Shop Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Sri Mahalakshmi Jewel Shop Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(32)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/water_tank_decoration.jpg" alt="Water Tank Decoration" loading="lazy">
         <div class="gallery-overlay"><span>Water Tank Decoration</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(33)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/telicom_layout_blue_lighting.jpg" alt="Telicom Layout Blue Lighting" loading="lazy">
         <div class="gallery-overlay"><span>Telicom Layout Blue Lighting</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(34)">
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
         <img decoding="async" src="images/white_led_building_facade.jpg" alt="White LED Building Facade" loading="lazy">
         <div class="gallery-overlay"><span>White LED Building Facade</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amber_gold_residence_facade_lighting.jpg" alt="Warm Amber Gold 3-Floor Residence Facade LED Lighting" loading="lazy">
+        <div class="gallery-overlay"><span>Amber Gold Residence Facade Lighting</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amber_white_building_cascade_lighting.jpg" alt="Multi-Story Building Amber & White Vertical LED Cascade" loading="lazy">
+        <div class="gallery-overlay"><span>Amber &amp; White Building Cascade</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/golden_night_wedding_facade.jpg" alt="Golden Night View of Illuminated 3-Floor Wedding Home & Floral Pandal" loading="lazy">
+        <div class="gallery-overlay"><span>Golden Night Wedding Facade</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/grand_four_floor_golden_facade.jpg" alt="Grand 4-Story Modern Building Facade Covered in Warm Golden-White LED Strings" loading="lazy">
+        <div class="gallery-overlay"><span>Grand 4-Floor Golden Facade</span></div>
       </div>
       <!-- Duplicate set for seamless loop -->
       <div class="gallery-item" aria-hidden="true">
@@ -3404,6 +3443,22 @@ footer {
       <div class="gallery-item" aria-hidden="true">
         <img decoding="async" src="images/white_led_building_facade.jpg" alt="Diamond White LED Building Facade Illumination" loading="lazy">
         <div class="gallery-overlay"><span>White LED Building Facade</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amber_gold_residence_facade_lighting.jpg" alt="Warm Amber Gold 3-Floor Residence Facade LED Lighting" loading="lazy">
+        <div class="gallery-overlay"><span>Amber Gold Residence Facade Lighting</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/amber_white_building_cascade_lighting.jpg" alt="Multi-Story Building Amber & White Vertical LED Cascade" loading="lazy">
+        <div class="gallery-overlay"><span>Amber &amp; White Building Cascade</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/golden_night_wedding_facade.jpg" alt="Golden Night View of Illuminated 3-Floor Wedding Home & Floral Pandal" loading="lazy">
+        <div class="gallery-overlay"><span>Golden Night Wedding Facade</span></div>
+      </div>
+      <div class="gallery-item" aria-hidden="true" onclick="openLightboxBySrc(this)">
+        <img decoding="async" src="images/grand_four_floor_golden_facade.jpg" alt="Grand 4-Story Modern Building Facade Covered in Warm Golden-White LED Strings" loading="lazy">
+        <div class="gallery-overlay"><span>Grand 4-Floor Golden Facade</span></div>
       </div>
       </div>
     </div>
@@ -3727,11 +3782,18 @@ footer {
         <div class="c-item tilt-card-3d">
           <div class="c-icon">&#128222;</div>
           <div class="c-detail">
-            <h4>Direct Call &amp; WhatsApp</h4>
-            <p><a href="tel:8123950935">+91 81239 50935</a> &nbsp;&#8226;&nbsp; <a href="tel:9902138349">+91 99021 38349</a> &nbsp;&#8226;&nbsp; <a href="tel:9590215908">+91 95902 15908</a></p>
+            <h4>Direct Call, WhatsApp &amp; Email</h4>
+            <p>
+              <a href="tel:8123950935">+91 81239 50935</a> &nbsp;&#8226;&nbsp;
+              <a href="tel:6304559351">+91 63045 59351</a><br/>
+              <a href="tel:9902138349">+91 99021 38349</a> &nbsp;&#8226;&nbsp;
+              <a href="tel:9590215908">+91 95902 15908</a><br/>
+              <a href="mailto:shivashakathi999@gmail.com" style="color:var(--gold-light)">&#9993;&#65039; shivashakathi999@gmail.com</a>
+            </p>
             <div class="c-btns">
               <a href="https://wa.me/918123950935?text=Hi%2C%20I%20am%20interested%20in%20booking%20Sri%20Shivashakti%20for%20an%20event." target="_blank" class="wa-btn">&#128172; WhatsApp Us</a>
               <a href="tel:8123950935" class="call-btn">&#128222; Call Now</a>
+              <a href="mailto:shivashakathi999@gmail.com" class="call-btn" style="background:rgba(255,215,0,0.12);color:var(--gold);border:1px solid rgba(255,215,0,0.45)">&#9993;&#65039; Email Us</a>
             </div>
           </div>
         </div>
@@ -3835,8 +3897,10 @@ footer {
         <h4>Contact Info</h4>
         <ul>
           <li><a href="tel:8123950935">&#128222; 8123950935</a></li>
+          <li><a href="tel:6304559351">&#128222; 6304559351</a></li>
           <li><a href="tel:9902138349">&#128222; 9902138349</a></li>
           <li><a href="tel:9590215908">&#128222; 9590215908</a></li>
+          <li><a href="mailto:shivashakathi999@gmail.com">&#9993;&#65039; shivashakathi999@gmail.com</a></li>
           <li><a href="https://wa.me/918123950935" target="_blank">&#128172; WhatsApp Chat</a></li>
         </ul>
         <h4 style="margin-top:24px">Address</h4>
@@ -4066,7 +4130,7 @@ var galleryTitles = [];
 function syncGalleryData() {
   galleryImgs = [];
   galleryTitles = [];
-  document.querySelectorAll('.gallery-item:not(.clone)').forEach(function(item) {
+  document.querySelectorAll('.gallery-item:not(.clone):not([aria-hidden="true"])').forEach(function(item) {
     var img = item.querySelector('img');
     var span = item.querySelector('.gallery-overlay span');
     if (img) galleryImgs.push(img.src);
@@ -4082,6 +4146,12 @@ var lbImg = document.getElementById('lbImg');
 var lbTitle = document.getElementById('lbTitle');
 var lbCounter = document.getElementById('lbCounter');
 
+function openLightboxBySrc(el) {
+  syncGalleryData();
+  var img = el ? el.querySelector('img') : null;
+  var idx = img ? galleryImgs.indexOf(img.src) : 0;
+  openLightbox(idx >= 0 ? idx : 0);
+}
 function openLightbox(idx) {
   syncGalleryData();
   currentIdx = idx;
