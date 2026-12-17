@@ -10,11 +10,17 @@ ErrorDocument 404 /404.html
 
 # Security & Privacy Headers
 <IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set X-XSS-Protection "1; mode=block"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Content-Security-Policy "upgrade-insecure-requests"
+</IfModule>
+
+# Gzip Compression for Fast Page Load Speed
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 
 # Browser Caching for Fast Page Speed

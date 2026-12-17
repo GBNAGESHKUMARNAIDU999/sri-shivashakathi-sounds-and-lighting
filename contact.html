@@ -35,10 +35,16 @@ if (location.protocol === 'http:' && location.hostname !== 'localhost' && locati
 }
 </script>
 
-<!-- Website Analytics Setup -->
+<!-- Website Analytics Setup (GA4 with Consent Mode v2) -->
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+var _savedConsent = null;
+try { _savedConsent = localStorage.getItem('shivashakti_cookie_consent'); } catch(e) {}
+gtag('consent', 'default', {
+  'analytics_storage': _savedConsent === 'accepted' ? 'granted' : 'denied',
+  'ad_storage': 'denied'
+});
 gtag('js', new Date());
 gtag('config', 'G-SHIVASHAKTI', { 'anonymize_ip': true });
 window.trackEvent = function(category, action, label) {
@@ -46,7 +52,16 @@ window.trackEvent = function(category, action, label) {
     gtag('event', action, { 'event_category': category, 'event_label': label });
   }
 };
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a, button');
+  if (!a || !window.trackEvent) return;
+  var href = a.getAttribute('href') || '';
+  if (href.indexOf('tel:') === 0) window.trackEvent('Contact', 'Phone_Call', href);
+  else if (href.indexOf('wa.me') !== -1) window.trackEvent('Contact', 'WhatsApp_Click', href);
+  else if (a.classList.contains('nav-cta') || a.classList.contains('btn-p')) window.trackEvent('CTA', 'Click', a.textContent.trim());
+});
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SHIVASHAKTI"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -458,7 +473,7 @@ section { padding: 40px 0 100px; position: relative; z-index: 3; }
 .c-detail a:hover { color: var(--gold); }
 .c-btns { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
 .wa-btn {
-  background: linear-gradient(135deg, #25D366, #128C7E);
+  background: linear-gradient(135deg, #15803d, #0f6b32);
   color: #fff;
   padding: 10px 22px;
   border-radius: 4px;
@@ -714,7 +729,7 @@ footer {
   .footer-grid { gap: 24px; margin-bottom: 26px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; }
   .fab { bottom: 12px; right: 12px; }
-  .fab-btn { width: 42px; height: 42px; }
+  .fab-btn { width: 46px; height: 46px; }
 }
 
 /* COOKIE CONSENT BANNER */
@@ -798,17 +813,80 @@ footer {
   border-color: #ff5252 !important;
   background: rgba(255, 82, 82, 0.08) !important;
 }
+.fg input::placeholder, .fg textarea::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+}
 .form-alert {
   display: none;
-  color: #ff8a80;
-  font-size: 0.78rem;
-  padding: 8px 12px;
+  color: #ffd0cc;
+  font-size: 0.8rem;
+  padding: 10px 14px;
   border-radius: 4px;
-  background: rgba(255, 82, 82, 0.15);
-  border: 1px solid rgba(255, 82, 82, 0.35);
+  background: rgba(211, 47, 47, 0.28);
+  border: 1px solid rgba(255, 138, 128, 0.55);
   margin-top: 10px;
 }
+.cookie-btn { min-height: 44px; padding: 9px 18px; }
 
+/* MOBILE HAMBURGER & DRAWER */
+.nav-toggle {
+  display: none;
+  background: rgba(255,215,0,0.1);
+  border: 1px solid rgba(255,215,0,0.4);
+  color: var(--gold);
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  font-size: 1.35rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+}
+.nav-toggle:hover { background: rgba(255,215,0,0.22); }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  background: rgba(7,7,10,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,215,0,0.3);
+  padding: 18px 22px 24px;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.85);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: 6px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.mobile-menu a:hover { color: var(--gold); background: rgba(255,215,0,0.08); }
+.mobile-menu .mobile-cta {
+  margin-top: 8px;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--gold), #E6B800);
+  color: #070708 !important;
+  font-weight: 800;
+  border-bottom: none;
+}
+
+@media(max-width: 900px) {
+  .nav-toggle { display: inline-flex; }
+}
 </style>
 </head>
 <body>
@@ -828,7 +906,7 @@ footer {
       <div class="splash-ring-outer"></div>
       <div class="splash-ring-glow"></div>
       <div class="splash-logo-circle">
-        <img src="data:image/jpeg;base64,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" alt="Sri Shivashakti Logo"/>
+        <img src="data:image/jpeg;base64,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" loading="eager" fetchpriority="high" alt="Sri Shivashakti Logo"/>
       </div>
       <div class="splash-om-badge">&#x1F549;</div>
     </div>
@@ -863,8 +941,17 @@ footer {
     <li><a href="index.html#why">Why Us</a></li>
     <li><a href="contact.html" class="active">Contact</a></li>
   </ul>
-  <a href="tel:8123950935" class="nav-cta">&#128222; Call Now</a>
+  <a href="#bookingForm" class="nav-cta">&#128222; Book Your Event</a>
+  <button type="button" id="navToggle" class="nav-toggle" aria-label="Open Navigation Menu" aria-expanded="false">&#9776;</button>
 </nav>
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="index.html#about">About Us</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#gallery">Event Gallery</a>
+  <a href="index.html#videos">Video Gallery</a>
+  <a href="#bookingForm" class="mobile-cta">&#128222; Book Your Event</a>
+</div>
 
 <!-- =========================================
      PAGE BANNER
@@ -947,16 +1034,18 @@ footer {
       
       <!-- Right Column: Quick WhatsApp Booking Form -->
       <div>
-        <div class="form-box tilt-card-3d">
+        <form id="bookingForm" class="form-box tilt-card-3d" novalidate onsubmit="event.preventDefault(); sendWhatsAppInquiry();">
           <h3>QUICK EVENT INQUIRY FORM</h3>
           <!-- Honeypot spam trap -->
-          <div style="display:none !important;" aria-hidden="true">
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="formHoneypot">Website</label>
             <input type="text" id="formHoneypot" name="website_trap_field" tabindex="-1" autocomplete="off"/>
           </div>
-          <div class="fg"><label>Your Name *</label><input type="text" id="formName" placeholder="Enter your full name" required/></div>
-          <div class="fg"><label>Phone Number (10 Digits) *</label><input type="tel" id="formPhone" placeholder="Enter your 10-digit mobile number" required/></div>
-          <div class="fg"><label>Event Type *</label>
+          <div class="fg"><label for="formName">Your Name *</label><input type="text" id="formName" minlength="2" maxlength="80" placeholder="Enter your full name" required/></div>
+          <div class="fg"><label for="formPhone">Phone Number (10 Digits) *</label><input type="tel" id="formPhone" inputmode="numeric" pattern="[0-9]{10}" maxlength="15" placeholder="Enter your 10-digit mobile number" required/></div>
+          <div class="fg"><label for="formEventType">Event Type *</label>
             <select id="formEventType" required>
+              <option value="">Select event type</option>
               <option value="Building &amp; Villa LED Lighting">Building &amp; Villa LED Lighting</option>
               <option value="Wedding Production &amp; Mandap">Wedding Production &amp; Mandap</option>
               <option value="Birthday &amp; Private Party">Birthday &amp; Private Party</option>
@@ -966,22 +1055,22 @@ footer {
               <option value="Complete Event Management">Complete Event Management</option>
             </select>
           </div>
-          <div class="fg"><label>Event Date</label><input type="date" id="formDate"/></div>
-          <div class="fg"><label>Event Venue / Location</label><input type="text" id="formLocation" placeholder="e.g. Jakkur, Yelahanka, Bangalore"/></div>
-          <div class="fg"><label>Message / Specific Requirements</label><textarea id="formMsg" placeholder="Describe your venue size, guest count, type of lighting needed, budget range..."></textarea></div>
+          <div class="fg"><label for="formDate">Event Date</label><input type="date" id="formDate"/></div>
+          <div class="fg"><label for="formLocation">Event Venue / Location</label><input type="text" id="formLocation" maxlength="120" placeholder="e.g. Jakkur, Yelahanka, Bangalore"/></div>
+          <div class="fg"><label for="formMsg">Message / Specific Requirements</label><textarea id="formMsg" maxlength="600" placeholder="Describe your venue size, guest count, type of lighting needed, budget range..."></textarea></div>
           
           <!-- Spam & Bot Protection Math Question -->
           <div class="fg" style="margin-top:2px">
-            <label style="font-size:0.68rem;letter-spacing:1px">Security Check: <span id="mathQ" style="color:#00e5ff">4 + 5 = ?</span> *</label>
-            <input type="number" id="mathAns" placeholder="Enter answer" required style="padding:10px 14px"/>
+            <label for="mathAns" style="font-size:0.68rem;letter-spacing:1px">Security Check: <span id="mathQ" style="color:#00e5ff">4 + 5 = ?</span> *</label>
+            <input type="number" id="mathAns" inputmode="numeric" placeholder="Enter answer" required style="padding:10px 14px"/>
           </div>
           
-          <div id="formValidationAlert" class="form-alert"></div>
+          <div id="formValidationAlert" class="form-alert" role="alert"></div>
           
-          <button onclick="sendWhatsAppInquiry()" class="btn-p" style="width:100%;text-align:center;justify-content:center;margin-top:10px;border:none">
-            &#128172; Book Your Event via WhatsApp
+          <button type="submit" class="btn-p" style="width:100%;text-align:center;justify-content:center;margin-top:10px;border:none;min-height:48px">
+            &#128172; Book Your Event
           </button>
-        </div>
+        </form>
       </div>
     </div>
     
@@ -1051,11 +1140,13 @@ footer {
       </div>
     </div>
     <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:14px 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.06)">
-      <a href="privacy.html" style="color:var(--text-dim);font-size:0.75rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-dim)'">Privacy Policy</a>
-      <span style="color:rgba(255,255,255,0.2)">&bull;</span>
-      <a href="terms.html" style="color:var(--text-dim);font-size:0.75rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-dim)'">Terms &amp; Conditions</a>
-      <span style="color:rgba(255,255,255,0.2)">&bull;</span>
-      <a href="sitemap.xml" style="color:var(--text-dim);font-size:0.75rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-dim)'">Sitemap</a>
+      <a href="privacy.html" style="color:var(--text-dim);font-size:0.78rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-dim)'">Privacy Policy</a>
+      <span style="color:rgba(255,255,255,0.55)" aria-hidden="true">&bull;</span>
+      <a href="terms.html" style="color:var(--text-dim);font-size:0.78rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-dim)'">Terms &amp; Conditions</a>
+      <span style="color:rgba(255,255,255,0.55)" aria-hidden="true">&bull;</span>
+      <a href="sitemap.xml" style="color:var(--text-dim);font-size:0.78rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-dim)'">Sitemap</a>
+      <span style="color:rgba(255,255,255,0.55)" aria-hidden="true">&bull;</span>
+      <button type="button" id="openCookieSettings" style="background:none;border:none;padding:0;cursor:pointer;color:var(--text-dim);font-size:0.78rem;font-family:inherit;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-dim)'">Cookie Settings</button>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2024-2026 <span>Sri Shivashakti</span> Sounds &amp; Lighting. All rights reserved.</p>
@@ -1110,10 +1201,10 @@ var introInterval = setInterval(function() {
     if (progressBar) progressBar.style.width = progress + '%';
     if (counterText) counterText.textContent = 'PREPARING CONTACT HUB ' + progress + '%';
   }
-}, 45);
+}, 28);
 
-// Fail-safe automatic finish after 1.8s
-setTimeout(finishIntro, 1800);
+// Fail-safe automatic finish after 950ms
+setTimeout(finishIntro, 950);
 
 // Keydown or click anywhere on splash to dismiss immediately
 if (introSplash) {
@@ -1152,112 +1243,156 @@ tiltCards.forEach(function(card) {
 });
 
 // 4. SPAM-PROTECTED & VALIDATED WHATSAPP FORM INQUIRY SENDER
-var mathNum1 = Math.floor(Math.random() * 5) + 3;
-var mathNum2 = Math.floor(Math.random() * 5) + 2;
-var mathTarget = mathNum1 + mathNum2;
-var mathLabel = document.getElementById('mathQ');
-if (mathLabel) {
-  mathLabel.textContent = mathNum1 + ' + ' + mathNum2 + ' = ?';
+var formLoadedAt = Date.now();
+var lastSubmitAt = 0;
+var mathNum1 = 0, mathNum2 = 0, mathTarget = 0;
+function refreshMathChallenge() {
+  mathNum1 = Math.floor(Math.random() * 6) + 2;
+  mathNum2 = Math.floor(Math.random() * 6) + 2;
+  mathTarget = mathNum1 + mathNum2;
+  var mathLabel = document.getElementById('mathQ');
+  if (mathLabel) mathLabel.textContent = mathNum1 + ' + ' + mathNum2 + ' = ?';
+  var ansEl = document.getElementById('mathAns');
+  if (ansEl) ansEl.value = '';
+}
+refreshMathChallenge();
+
+['formName', 'formPhone', 'formEventType', 'formDate', 'mathAns'].forEach(function(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.addEventListener('input', function() {
+      el.classList.remove('input-error');
+      var alertEl = document.getElementById('formValidationAlert');
+      if (alertEl) alertEl.style.display = 'none';
+    });
+  }
+});
+
+function showFormError(el, msg) {
+  if (el) { el.classList.add('input-error'); el.focus(); }
+  var alertEl = document.getElementById('formValidationAlert');
+  if (alertEl) {
+    alertEl.textContent = msg;
+    alertEl.style.display = 'block';
+  }
 }
 
 function sendWhatsAppInquiry() {
   var honeypot = document.getElementById('formHoneypot');
   if (honeypot && honeypot.value.trim() !== '') {
-    console.warn('Bot detected via honeypot');
+    return;
+  }
+  if (Date.now() - formLoadedAt < 1500) {
+    showFormError(document.getElementById('mathAns'), 'Please take a moment to review the form before submitting.');
+    return;
+  }
+  if (Date.now() - lastSubmitAt < 4000) {
+    showFormError(null, 'Please wait a few seconds before sending another inquiry.');
     return;
   }
 
   var nameEl = document.getElementById('formName');
   var phoneEl = document.getElementById('formPhone');
   var eventTypeEl = document.getElementById('formEventType');
+  var dateEl = document.getElementById('formDate');
   var mathAnsEl = document.getElementById('mathAns');
   var alertEl = document.getElementById('formValidationAlert');
 
   var name = nameEl ? nameEl.value.trim() : '';
   var phone = phoneEl ? phoneEl.value.trim() : '';
   var eventType = eventTypeEl ? eventTypeEl.value.trim() : '';
-  var eventDate = document.getElementById('formDate') ? document.getElementById('formDate').value : 'Flexible';
+  var eventDate = dateEl && dateEl.value ? dateEl.value : 'Flexible';
   var venueLoc = document.getElementById('formLocation') ? document.getElementById('formLocation').value.trim() : 'Bangalore';
-  var msg = document.getElementById('formMsg') ? document.getElementById('formMsg').value.trim() : 'Please share your event lighting & sound packages.';
-  var mathAns = mathAnsEl ? parseInt(mathAnsEl.value, 10) : 0;
+  var msg = document.getElementById('formMsg') && document.getElementById('formMsg').value.trim() ? document.getElementById('formMsg').value.trim() : 'Please share your event lighting & sound packages.';
+  var mathAns = mathAnsEl ? parseInt(mathAnsEl.value, 10) : NaN;
 
-  // Reset errors
-  if (nameEl) nameEl.classList.remove('input-error');
-  if (phoneEl) phoneEl.classList.remove('input-error');
-  if (eventTypeEl) eventTypeEl.classList.remove('input-error');
-  if (mathAnsEl) mathAnsEl.classList.remove('input-error');
+  [nameEl, phoneEl, eventTypeEl, dateEl, mathAnsEl].forEach(function(el) { if (el) el.classList.remove('input-error'); });
   if (alertEl) alertEl.style.display = 'none';
 
-  // Validate Name
   if (!name || name.length < 2) {
-    if (nameEl) nameEl.classList.add('input-error');
-    if (alertEl) {
-      alertEl.textContent = 'Please enter your full name (minimum 2 letters).';
-      alertEl.style.display = 'block';
+    showFormError(nameEl, 'Please enter your full name (minimum 2 letters).');
+    return;
+  }
+  var phoneDigits = phone.replace(/[^0-9]/g, '');
+  if (phoneDigits.length === 12 && phoneDigits.indexOf('91') === 0) phoneDigits = phoneDigits.slice(2);
+  if (phoneDigits.length === 11 && phoneDigits.indexOf('0') === 0) phoneDigits = phoneDigits.slice(1);
+  if (!/^[6-9][0-9]{9}$/.test(phoneDigits)) {
+    showFormError(phoneEl, 'Please enter a valid 10-digit Indian mobile number.');
+    return;
+  }
+  if (!eventType) {
+    showFormError(eventTypeEl, 'Please select an event type.');
+    return;
+  }
+  if (dateEl && dateEl.value) {
+    var todayStr = new Date().toISOString().split('T')[0];
+    if (dateEl.value < todayStr) {
+      showFormError(dateEl, 'Please select today or a future date for your event.');
+      return;
     }
-    if (nameEl) nameEl.focus();
+  }
+  if (isNaN(mathAns) || mathAns !== mathTarget) {
+    refreshMathChallenge();
+    showFormError(mathAnsEl, 'Incorrect answer to the security check. Please solve the new math question.');
     return;
   }
 
-  // Validate Phone
-  var phoneClean = phone.replace(/[^0-9]/g, '');
-  if (phoneClean.length < 10) {
-    if (phoneEl) phoneEl.classList.add('input-error');
-    if (alertEl) {
-      alertEl.textContent = 'Please enter a valid 10-digit mobile number.';
-      alertEl.style.display = 'block';
-    }
-    if (phoneEl) phoneEl.focus();
-    return;
-  }
-
-  // Validate Math Security Challenge
-  if (mathAns !== mathTarget) {
-    if (mathAnsEl) mathAnsEl.classList.add('input-error');
-    if (alertEl) {
-      alertEl.textContent = 'Incorrect answer to the security check. Please try again.';
-      alertEl.style.display = 'block';
-    }
-    if (mathAnsEl) mathAnsEl.focus();
-    return;
-  }
-
-  // Track conversion in analytics
+  lastSubmitAt = Date.now();
   if (window.trackEvent) {
     window.trackEvent('Inquiry', 'WhatsApp_Submit', eventType);
   }
 
   var text = 'Namaste Sri Shivashakti! I would like to book an event:%0A' +
     '*Name:* ' + encodeURIComponent(name) + '%0A' +
-    '*Phone:* ' + encodeURIComponent(phone) + '%0A' +
+    '*Phone:* ' + encodeURIComponent(phoneDigits) + '%0A' +
     '*Event Type:* ' + encodeURIComponent(eventType) + '%0A' +
     '*Event Date:* ' + encodeURIComponent(eventDate) + '%0A' +
     '*Venue Location:* ' + encodeURIComponent(venueLoc || 'Bangalore') + '%0A' +
     '*Details:* ' + encodeURIComponent(msg);
-    
-  window.open('https://wa.me/918123950935?text=' + text, '_blank');
+
+  refreshMathChallenge();
+  window.open('https://wa.me/918123950935?text=' + text, '_blank', 'noopener,noreferrer');
 }
+
+// 4A. MOBILE MENU TOGGLE
+(function() {
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (!navToggle || !mobileMenu) return;
+  function setMenu(open) {
+    mobileMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    navToggle.innerHTML = open ? '&#10005;' : '&#9776;';
+  }
+  navToggle.addEventListener('click', function() { setMenu(!mobileMenu.classList.contains('open')); });
+  mobileMenu.querySelectorAll('a').forEach(function(l) { l.addEventListener('click', function() { setMenu(false); }); });
+})();
 
 // 4B. COOKIE CONSENT BANNER CONTROLLER
 (function() {
   var banner = document.getElementById('cookieConsentBanner');
   var acceptBtn = document.getElementById('cookieAcceptBtn');
   var declineBtn = document.getElementById('cookieDeclineBtn');
+  var openBtn = document.getElementById('openCookieSettings');
   if (!banner) return;
-  var consent = localStorage.getItem('shivashakti_cookie_consent');
-  if (!consent) {
-    setTimeout(function() {
-      banner.style.display = 'block';
-      setTimeout(function() { banner.classList.add('show'); }, 60);
-    }, 1500);
+  function showBanner() {
+    banner.style.display = 'block';
+    setTimeout(function() { banner.classList.add('show'); }, 60);
   }
+  var consent = null;
+  try { consent = localStorage.getItem('shivashakti_cookie_consent'); } catch(e) {}
+  if (!consent) setTimeout(showBanner, 1200);
   function closeBanner(choice) {
-    localStorage.setItem('shivashakti_cookie_consent', choice);
+    try { localStorage.setItem('shivashakti_cookie_consent', choice); } catch(e) {}
+    if (window.gtag) gtag('consent', 'update', { 'analytics_storage': choice === 'accepted' ? 'granted' : 'denied' });
+    if (window.trackEvent) window.trackEvent('Privacy', 'Cookie_Consent', choice);
     banner.classList.remove('show');
     setTimeout(function() { banner.style.display = 'none'; }, 350);
   }
   if (acceptBtn) acceptBtn.addEventListener('click', function() { closeBanner('accepted'); });
   if (declineBtn) declineBtn.addEventListener('click', function() { closeBanner('declined'); });
+  if (openBtn) openBtn.addEventListener('click', showBanner);
 })();
 
 // 5. NAVBAR & SCROLL TO TOP

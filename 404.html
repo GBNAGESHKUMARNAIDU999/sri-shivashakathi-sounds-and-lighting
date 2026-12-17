@@ -13,6 +13,33 @@
 <link rel="icon" href="favicon.ico"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 
+<!-- Website Analytics Setup (GA4 with Consent Mode v2) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+var _savedConsent = null;
+try { _savedConsent = localStorage.getItem('shivashakti_cookie_consent'); } catch(e) {}
+gtag('consent', 'default', {
+  'analytics_storage': _savedConsent === 'accepted' ? 'granted' : 'denied',
+  'ad_storage': 'denied'
+});
+gtag('js', new Date());
+gtag('config', 'G-SHIVASHAKTI', { 'anonymize_ip': true });
+window.trackEvent = function(category, action, label) {
+  if (window.gtag) {
+    gtag('event', action, { 'event_category': category, 'event_label': label });
+  }
+};
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a, button');
+  if (!a || !window.trackEvent) return;
+  var href = a.getAttribute('href') || '';
+  if (href.indexOf('tel:') === 0) window.trackEvent('Contact', 'Phone_Call', href);
+  else if (href.indexOf('wa.me') !== -1) window.trackEvent('Contact', 'WhatsApp_Click', href);
+  else if (a.classList.contains('nav-cta') || a.classList.contains('btn-p')) window.trackEvent('CTA', 'Click', a.textContent.trim());
+});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SHIVASHAKTI"></script>
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -169,9 +196,16 @@ footer {
   padding: 24px;
   text-align: center;
   font-size: 0.78rem;
-  color: rgba(255,255,255,0.5);
+  color: var(--text-dim);
   position: relative;
   z-index: 10;
+}
+.btn-p, .btn-s { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 600px) {
+  nav { padding: 14px 18px; }
+  .error-box { margin: 24px auto; padding: 28px 18px; }
+  .error-btns { flex-direction: column; }
+  .btn-p, .btn-s { width: 100%; }
 }
 </style>
 </head>
@@ -210,7 +244,7 @@ footer {
 </main>
 
 <footer>
-  &copy; 2026 Sri Shivashakti Sound, Lighting &amp; Event Management &bull; Bangalore, Karnataka
+  <div style="margin-bottom:8px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap"><a href="index.html" style="color:var(--gold);text-decoration:none">Home</a> &bull; <a href="contact.html" style="color:var(--gold);text-decoration:none">Book Your Event</a> &bull; <a href="privacy.html" style="color:var(--text-dim);text-decoration:none">Privacy Policy</a> &bull; <a href="terms.html" style="color:var(--text-dim);text-decoration:none">Terms &amp; Conditions</a></div>&copy; 2026 Sri Shivashakti Sound, Lighting &amp; Event Management &bull; Bangalore, Karnataka
 </footer>
 
 </body>
